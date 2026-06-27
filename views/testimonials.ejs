@@ -1,0 +1,126 @@
+<%- include('partials/header') %>
+
+<!-- ─── PAGE HERO ─── -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Reviews</nav>
+    <h1 class="page-hero__title reveal-up">What Our Clients Say</h1>
+    <p class="page-hero__sub reveal-up delay-1">Don't take our word for it — here's what Orange County homeowners and businesses say about RS Builders.</p>
+  </div>
+</section>
+
+<!-- ─── FEATURED ─── -->
+<section class="section featured-testimonial-section">
+  <div class="container">
+    <% const featured = testimonials.find(t => t.featured); %>
+    <div class="featured-review">
+      <div class="featured-review__stars">★★★★★</div>
+      <div class="featured-review__quote">"<%= featured.quote %>"</div>
+      <div class="featured-review__author">
+        <div class="author-avatar author-avatar--lg"><%= featured.initial %></div>
+        <div>
+          <strong><%= featured.name %></strong>
+          <span><%= featured.location %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ALL REVIEWS ─── -->
+<section class="section section--dark all-reviews">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Our Testimonials</p>
+      <h2 class="section-title">Real People. <span class="text-gold">Real Results.</span></h2>
+    </div>
+    <div class="reviews-grid">
+      <% testimonials.forEach(t => { %>
+      <div class="review-card fade-in">
+        <div class="review-card__stars">★★★★★</div>
+        <blockquote>"<%= t.quote %>"</blockquote>
+        <div class="review-card__author">
+          <div class="author-avatar"><%= t.initial %></div>
+          <div>
+            <strong><%= t.name %></strong>
+            <span><%= t.location %></span>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<section class="section stats-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">By the Numbers</p>
+      <h2 class="section-title">Results That <span class="text-gold">Speak Volumes</span></h2>
+    </div>
+    <div class="stats-grid">
+      <% stats.forEach(s => { %>
+      <div class="big-stat fade-in">
+        <div class="big-stat__num">
+          <% if(s.prefix){ %><span class="big-stat__prefix"><%= s.prefix %></span><% } %>
+          <span data-target="<%= s.number %>" class="counter">0</span>
+          <span class="big-stat__suffix"><%= s.suffix %></span>
+        </div>
+        <span class="big-stat__label"><%= s.label %></span>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY US ─── -->
+<section class="section section--dark why-us">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Why Clients Choose RS Builders</p>
+      <h2 class="section-title">The RS Builders <span class="text-gold">Difference</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <span class="why-card__num">01</span>
+        <h3>Personal Attention</h3>
+        <p>Ruben personally reviews every project and remains involved from first consultation through final walkthrough.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="why-card__num">02</span>
+        <h3>Certified Craftsmanship</h3>
+        <p>Certified by the top solid surface brands — Caesarstone, Cambria, Silestone, Zodiaq, and Qortstone. Master fabricators of granite, marble, limestone, and quartz.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="why-card__num">03</span>
+        <h3>On Time, On Budget</h3>
+        <p>We complete projects efficiently and on schedule. No surprise invoices, no blown deadlines — 3 things most contractors are terrible at. We nail all three.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="why-card__num">04</span>
+        <h3>Your Go-To Builder</h3>
+        <p>Our clients don't call us once. They call us first — for every project, every time. We go above and beyond to form lasting relationships with our clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-banner__inner">
+      <div class="cta-banner__text">
+        <h2>Ready to Become Our Next Success Story?</h2>
+        <p>When you're in need of a dependable Construction Company, don't hesitate. Contact RS Builders today.</p>
+      </div>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--primary btn--lg">Get a Free Quote</a>
+        <a href="tel:<%= site.phoneRaw %>" class="btn btn--ghost btn--lg"><%= site.phone %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,173 @@
+<%- include('partials/header') %>
+
+<!-- ─── PAGE HERO ─── -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> About</nav>
+    <h1 class="page-hero__title reveal-up">Honest &amp; Efficient Work</h1>
+    <p class="page-hero__sub reveal-up delay-1">A long list of satisfied commercial and residential clients — and the builder behind it all.</p>
+  </div>
+</section>
+
+<!-- ─── STORY ─── -->
+<section class="section story">
+  <div class="container">
+    <div class="split-grid">
+      <div class="split-grid__image">
+        <img src="/images/blueprinting.jpg" alt="RS Builders construction planning" class="story-img" loading="eager">
+        <div class="float-badge">
+          <span class="float-badge__num">$75M+</span>
+          <span class="float-badge__text">Total Projects</span>
+        </div>
+      </div>
+      <div class="split-grid__text">
+        <p class="eyebrow">The Story Behind RS Builders</p>
+        <h2 class="section-title">From $250K in Debt to <span class="text-gold">Building an Empire</span></h2>
+        <p class="lead-text">At 24, Ruben was a quarter million dollars in debt. Instead of folding, he built his way out — literally.</p>
+        <p>After building and selling his first home for over $700,000, Ruben cleared every dollar of debt and never looked back. Over the next 5 years, he and his team built more than 240 homes and completed over $75 million in construction projects.</p>
+        <p>Today, RS Builders brings that same relentless drive to every kitchen remodel, bathroom renovation, and outdoor entertainment space we touch. Ruben leads every project personally — because for him, this isn't just business. It's a calling.</p>
+        <p>Since our founding, we've worked with numerous clients throughout the area — building a long list of satisfied customers across both <strong>Commercial and Residential Projects</strong>. Great service begins and ends with experienced and friendly professionals, which is why we put so much consideration into selecting only the best to join our team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MILESTONE TIMELINE ─── -->
+<section class="section section--dark timeline-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Milestones</p>
+      <h2 class="section-title">The RS Builders <span class="text-gold">Journey</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline__item fade-in">
+        <div class="timeline__year">1989</div>
+        <div class="timeline__content">
+          <h3>Licensed & Founded</h3>
+          <p>RS Builders obtains its California contractor license and begins servicing the Orange County construction industry.</p>
+        </div>
+      </div>
+      <div class="timeline__item fade-in">
+        <div class="timeline__year">Early Years</div>
+        <div class="timeline__content">
+          <h3>Building Expertise</h3>
+          <p>Certified by major solid surface suppliers — Caesarstone, Cambria, Silestone, Zodiaq, and Qortstone — and masters natural stone fabrication in granite, marble, limestone, and quartz.</p>
+        </div>
+      </div>
+      <div class="timeline__item fade-in">
+        <div class="timeline__year">Age 24</div>
+        <div class="timeline__content">
+          <h3>The Turning Point</h3>
+          <p>Ruben faces $250,000 in personal debt. He decides to build his first home rather than give up. He sells it for over $700,000 — wiping out his debt in one move.</p>
+        </div>
+      </div>
+      <div class="timeline__item fade-in">
+        <div class="timeline__year">5 Years</div>
+        <div class="timeline__content">
+          <h3>240+ Homes Built</h3>
+          <p>Over five incredible years, Ruben and his team complete more than 240 homes and surpass $75 million in total construction projects across Orange County.</p>
+        </div>
+      </div>
+      <div class="timeline__item fade-in">
+        <div class="timeline__year">Today</div>
+        <div class="timeline__content">
+          <h3>Costa Mesa's Most Trusted Builder</h3>
+          <p>With 67K+ Instagram followers, a podcast, and year-round mentorship — RS Builders remains Orange County's go-to for quality construction, on time and on budget.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VALUES ─── -->
+<section class="section values-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">What We Stand For</p>
+      <h2 class="section-title">Our Core <span class="text-gold">Values</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-in">
+        <div class="value-card__icon">🏗️</div>
+        <h3>Honest Work</h3>
+        <p>No hidden costs. No surprises. We say what we'll do and do what we say. Every project, every time.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-card__icon">⏱️</div>
+        <h3>On Time, On Budget</h3>
+        <p>We complete projects efficiently and on schedule, and go above and beyond to form lasting relationships with our clients.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-card__icon">🤝</div>
+        <h3>Lasting Relationships</h3>
+        <p>Our clients don't just hire us once. We won't make a move without our clients' needs in mind — and they recognize they'll never have to use anyone else.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-card__icon">⭐</div>
+        <h3>Exceptional Results</h3>
+        <p>With RS Builders, clients know exactly what to expect — professionalism, efficiency and exceptional results on every single job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CERTIFICATIONS ─── -->
+<section class="section section--dark certs-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Certified By</p>
+      <h2 class="section-title">Industry's Leading <span class="text-gold">Stone Brands</span></h2>
+      <p class="section-sub">We are certified fabricators and installers for the world's top solid surface and natural stone suppliers.</p>
+    </div>
+    <div class="cert-grid">
+      <% certifications.forEach(c => { %>
+      <div class="cert-badge fade-in">
+        <div class="cert-badge__circle"><%= c[0] %></div>
+        <span><%= c %></span>
+      </div>
+      <% }) %>
+    </div>
+    <div class="materials-row">
+      <% materials.forEach(m => { %>
+      <span class="material-chip"><%= m %></span>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<section class="section stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <% stats.forEach(s => { %>
+      <div class="big-stat fade-in">
+        <div class="big-stat__num">
+          <% if(s.prefix){ %><span class="big-stat__prefix"><%= s.prefix %></span><% } %>
+          <span data-target="<%= s.number %>" class="counter">0</span>
+          <span class="big-stat__suffix"><%= s.suffix %></span>
+        </div>
+        <span class="big-stat__label"><%= s.label %></span>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-banner__inner">
+      <div class="cta-banner__text">
+        <h2>Ready to Work With Ruben?</h2>
+        <p>Call Ruben today at <%= site.phone %> to learn more about what we have to offer.</p>
+      </div>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--primary btn--lg">Start My Project</a>
+        <a href="tel:<%= site.phoneRaw %>" class="btn btn--ghost btn--lg"><%= site.phone %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,137 @@
+<%- include('partials/header') %>
+
+<%
+function serviceIcon(type) {
+  const icons = {
+    kitchen:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>',
+    countertop:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="3" rx="1"/><path d="M5 10v8a1 1 0 001 1h12a1 1 0 001-1v-8"/><path d="M9 10v9m6-9v9"/></svg>',
+    bathroom:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M4 12V6a2 2 0 012-2h2a2 2 0 012 2v6M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>',
+    outdoor:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>',
+    pantry:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
+    additions:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+    accessories: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>',
+  };
+  return icons[type] || icons.kitchen;
+}
+%>
+
+<!-- ─── PAGE HERO ─── -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Services</nav>
+    <h1 class="page-hero__title reveal-up">Professional Services</h1>
+    <p class="page-hero__sub reveal-up delay-1">From countertop fabrication to full home additions — we have the experience and skills to tackle every job.</p>
+  </div>
+</section>
+
+<!-- ─── INTRO ─── -->
+<section class="section services-intro">
+  <div class="container">
+    <div class="intro-block">
+      <p class="eyebrow">What We Provide</p>
+      <h2 class="section-title">Complete Construction <span class="text-gold">Services</span></h2>
+      <p class="lead-text">At RS Builders, we offer quality services to local Orange County clients at reasonable prices. Our Professional Construction Company has the skills, tools and experience necessary to help with all your needs.</p>
+      <p>We complete projects efficiently and on schedule, and go above and beyond to form lasting relationships with our clients. You can count on us to be professional, timely, efficient and make sure you're satisfied every step of the way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ALL SERVICES ─── -->
+<section class="section section--dark all-services">
+  <div class="container">
+    <% services.forEach((s, i) => { %>
+    <div class="service-detail" id="<%= s.slug %>">
+      <div class="service-detail__grid <%= i % 2 !== 0 ? 'service-detail__grid--reverse' : '' %>">
+        <div class="service-detail__img">
+          <img src="<%= s.image %>" alt="<%= s.name %>" class="service-real-img" loading="lazy">
+        </div>
+        <div class="service-detail__text">
+          <span class="service-detail__tag"><%= s.tag %></span>
+          <h2><%= s.name %></h2>
+          <p class="lead-text"><%= s.short %></p>
+          <p><%= s.description %></p>
+          <ul class="feature-list">
+            <% s.features.forEach(f => { %>
+            <li><span class="check">✓</span><%= f %></li>
+            <% }) %>
+          </ul>
+          <a href="/contact?service=<%= s.slug %>" class="btn btn--primary">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+    <% if(i < services.length - 1) { %><div class="service-divider"></div><% } %>
+    <% }) %>
+  </div>
+</section>
+
+<!-- ─── PROCESS ─── -->
+<section class="section process-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">How It Works</p>
+      <h2 class="section-title">Simple. Transparent. <span class="text-gold">Stress-Free.</span></h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step fade-in">
+        <div class="process-step__num">01</div>
+        <h3>Free Consultation</h3>
+        <p>Tell us about your project. We'll review the scope, walk the space, and give you an honest quote — no fluff, no hidden fees.</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step fade-in">
+        <div class="process-step__num">02</div>
+        <h3>Design &amp; Plan</h3>
+        <p>We design your space around your lifestyle and budget. You'll know exactly what to expect before a single nail is driven.</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step fade-in">
+        <div class="process-step__num">03</div>
+        <h3>We Build It</h3>
+        <p>Our crew gets to work — on time, on schedule. We keep you updated throughout and don't consider the job done until you're thrilled.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CERTIFICATIONS ─── -->
+<section class="section section--dark certs-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Certified By</p>
+      <h2 class="section-title">Industry-Certified <span class="text-gold">Stone Suppliers</span></h2>
+      <p class="section-sub">We are certified fabricators and installers for the world's top solid surface and natural stone suppliers — for both commercial and residential projects.</p>
+    </div>
+    <div class="cert-grid">
+      <% certifications.forEach(c => { %>
+      <div class="cert-badge fade-in">
+        <div class="cert-badge__circle"><%= c[0] %></div>
+        <span><%= c %></span>
+      </div>
+      <% }) %>
+    </div>
+    <div class="materials-row">
+      <% materials.forEach(m => { %>
+      <span class="material-chip"><%= m %></span>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-banner__inner">
+      <div class="cta-banner__text">
+        <h2>Not Sure What You Need?</h2>
+        <p>Tell us about your project and Ruben will personally review it — no pressure, no sales pitch.</p>
+      </div>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--primary btn--lg">Talk to Ruben</a>
+        <a href="tel:<%= site.phoneRaw %>" class="btn btn--ghost btn--lg"><%= site.phone %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

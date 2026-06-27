@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<!-- ─── PAGE HERO ─── -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Gallery</nav>
+    <h1 class="page-hero__title reveal-up">Our Work Speaks<br>for Itself</h1>
+    <p class="page-hero__sub reveal-up delay-1">Browse projects across kitchen remodels, bathroom renovations, countertops, outdoor spaces, and more.</p>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section class="section gallery-section">
+  <div class="container">
+
+    <!-- Filter Buttons -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="kitchen">Kitchen</button>
+      <button class="filter-btn" data-filter="bathroom">Bathroom</button>
+      <button class="filter-btn" data-filter="countertop">Countertops</button>
+      <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+      <button class="filter-btn" data-filter="pantry">Pantries</button>
+      <button class="filter-btn" data-filter="additions">Additions</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      <% galleryItems.forEach((item, i) => { %>
+      <div class="gallery-card fade-in" data-category="<%= item.category %>">
+        <div class="gallery-card__img">
+          <img src="<%= item.image %>" alt="<%= item.project %>" loading="lazy">
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__label"><%= item.label %></span>
+            <p class="gallery-card__project"><%= item.project %></p>
+            <a href="/contact" class="gallery-card__cta">Request Similar →</a>
+          </div>
+          <span class="gallery-card__category-badge"><%= item.label %></span>
+        </div>
+        <div class="gallery-card__info">
+          <p><%= item.project %></p>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-banner__inner">
+      <div class="cta-banner__text">
+        <h2>Love What You See?</h2>
+        <p>Let's create something equally stunning for your home or business.</p>
+      </div>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--primary btn--lg">Start My Project</a>
+        <a href="/services" class="btn btn--ghost btn--lg">View All Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
